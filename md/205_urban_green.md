@@ -1,6 +1,7 @@
 ---
 jupyter:
   jupytext:
+    cell_metadata_filter: -all,tags
     text_representation:
       extension: .md
       format_name: markdown
@@ -12,7 +13,7 @@ jupyter:
     name: python3
 ---
 
-```python editable=true deletable=true slideshow={"slide_type": ""} tags=["remove-cell"]
+```python tags=["remove-cell"]
 # Run this cell to work in colab
 import sys, os
 from pathlib import Path
@@ -28,7 +29,6 @@ pyexec = sys.executable
 !../py/modules/pkginstall.sh "{pyexec}" geopandas matplotlib requests
 ```
 
-<!-- #region editable=true slideshow={"slide_type": ""} deletable=true -->
 # 🌿 Urban Green Cooling Benifits with ioerDATA: From API to Insight
 
 * **Authors**: Marzan Tasnim Oyshi (IOER) & Maria Nieswand (IOER)
@@ -76,9 +76,8 @@ For climate adaptation, we are also interested in:
 > **Where does urban green provide cooling capacity, and how many people may benefit from it?**
 
 This notebook explores that question using an openly available research dataset.
-<!-- #endregion -->
 
-<!-- #region editable=true slideshow={"slide_type": ""} deletable=true -->
+
 ---
 ## 2. From publication to reusable research data
 
@@ -102,9 +101,8 @@ The replication package accompanies the publication:
 This gives us an opportunity to move beyond simply reading a scientific publication.
 
 Instead, we can directly inspect and reuse the underlying research data.
-<!-- #endregion -->
 
-<!-- #region editable=true slideshow={"slide_type": ""} deletable=true -->
+
 ---
 ## Reproducibility first
 
@@ -118,9 +116,8 @@ A scientific figure is much more useful when we can understand:
 This notebook therefore keeps the complete workflow visible and executable.
 
 The same data can then be reused for questions that were not necessarily part of the original publication.
-<!-- #endregion -->
 
-<!-- #region editable=true slideshow={"slide_type": ""} deletable=true -->
+
 ---
 ## 3. Access the replication package
 
@@ -129,15 +126,13 @@ The dataset is published through **ioerDATA**, which is based on Dataverse.
 Instead of manually downloading the GeoPackage, we can retrieve it programmatically.
 
 This is useful because the source of the data becomes part of the analysis itself.
-<!-- #endregion -->
 
-<!-- #region slideshow={"slide_type": ""} editable=true -->
+
 ### Setup
 
 Import the libraries needed for this chapter
-<!-- #endregion -->
 
-```python tags=["hide-input"] slideshow={"slide_type": "slide"} editable=true
+```python tags=["hide-input"]
 #import cell
 import geopandas as gpd
 import matplotlib.pyplot as plt
@@ -157,15 +152,13 @@ from tqdm.auto import tqdm
 print("Installed libraries ✓")
 ```
 
-<!-- #region slideshow={"slide_type": ""} editable=true -->
 ### Check the dataset contents
 
 Before downloading the data, we first query the ioerDATA API to see which files are included in the replication package.
 
 The request may take a few moments. A loading indicator will appear while the metadata is being retrieved.
-<!-- #endregion -->
 
-```python slideshow={"slide_type": "slide"} editable=true tags=["hide-input"]
+```python tags=["hide-input"]
 # DOI of the ioerDATA replication package
 dataset_doi = "doi:10.71830/AFW3N3"
 
@@ -196,7 +189,6 @@ for item in files:
     print(f"  • {item['dataFile']['filename']}")
 ```
 
-<!-- #region deletable=true editable=true slideshow={"slide_type": ""} -->
 ---
 ## 3. Download the replication package
 
@@ -211,9 +203,8 @@ While many files are publicly available, some are **restricted** and require aut
 ![ioerDATA API](../resources/dataverse_api.png "ioerDATA API")
 
 > ⚠️ **Keep your API token private.** Never save it in the notebook or commit it to GitHub.
-<!-- #endregion -->
 
-```python slideshow={"slide_type": "slide"} editable=true tags=["hide-input"]
+```python tags=["hide-input"]
 # ioerDATA Dataverse address and dataset DOI
 base_url = "https://data.fdz.ioer.de"
 persistent_id = "doi:10.71830/AFW3N3"
@@ -251,7 +242,6 @@ print(f"✓ Ready! {len(files)} files found.")
 print(f"📁 Files will be stored in: {data_dir.resolve()}")
 ```
 
-<!-- #region slideshow={"slide_type": ""} editable=true -->
 ### Download the dataset files
 
 The files are now downloaded to a local `data/raw` folder.
@@ -259,9 +249,8 @@ The files are now downloaded to a local `data/raw` folder.
 A progress bar shows the download status for each file. Restricted files are downloaded only if your ioerDATA account has permission.
 
 If you are running this notebook in **Google Colab**, you can also package the downloaded files into a ZIP archive and download them to your computer.
-<!-- #endregion -->
 
-```python slideshow={"slide_type": "slide"} tags=["hide-input"] editable=true
+```python tags=["hide-input"]
 # Show where files will be stored
 print(f"📁 Download folder:\n{data_dir.resolve()}\n")
 
@@ -328,34 +317,6 @@ print("\n✅ Download process complete.")
 print(f"📁 Available files are stored in:\n{data_dir.resolve()}")
 ```
 
-```python deletable=true tags=["hide-input"] slideshow={"slide_type": "slide"} editable=true
-for item in files:
-    file = item["dataFile"]
-    filename = file["filename"]
-    output = data_dir / filename
-
-    response = requests.get(
-        f"{base_url}/api/access/datafile/{file['id']}",
-        headers=headers,
-        stream=True
-    )
-
-    if response.status_code in (401, 403):
-        print(f"Skipped: {filename} — no permission")
-        continue
-
-    response.raise_for_status()
-
-    with open(output, "wb") as f:
-        for chunk in response.iter_content(1024 * 1024):
-            if chunk:
-                f.write(chunk)
-
-    access = "restricted" if item.get("restricted") else "public"
-    print(f"Downloaded: {filename} ({access})")
-```
-
-<!-- #region slideshow={"slide_type": ""} editable=true -->
 ---
 ## FAIR Data in Practice
 
@@ -368,16 +329,14 @@ This replication package illustrates how the **FAIR principles** can support rep
 
 > **FAIR does not necessarily mean open.**
 > Restricted data can still be FAIR when access conditions are clearly described and authorised users can access the data through a transparent process.
-<!-- #endregion -->
 
-<!-- #region slideshow={"slide_type": ""} deletable=true editable=true -->
+
 ---
 ## 4. Load the spatial data
 
 The main spatial dataset is stored as a GeoPackage. We load it with GeoPandas and inspect the available indicators before mapping them.
-<!-- #endregion -->
 
-```python editable=true slideshow={"slide_type": "slide"} tags=["hide-input"]
+```python tags=["hide-input"]
 # Define the path to the downloaded GeoPackage
 gpkg_path = data_dir / "climate_regulation_in_cities.gpkg"
 
@@ -392,27 +351,23 @@ print(f"CRS: {gdf.crs}")
 gdf.head()
 ```
 
-<!-- #region editable=true slideshow={"slide_type": ""} deletable=true -->
 This is the checkpoint where you identify the exact columns for:
 
 >city name, cooling capacity, population benefit
-<!-- #endregion -->
 
-```python deletable=true tags=["hide-input"] editable=true slideshow={"slide_type": "slide"}
+```python tags=["hide-input"]
 # List all attribute columns available in the spatial dataset
 gdf.columns.tolist()
 ```
 
-<!-- #region editable=true deletable=true slideshow={"slide_type": ""} -->
 ---
 ## 5. Where is climate-regulation capacity high?
 
 Urban green infrastructure provides different levels of cooling capacity across German cities.
 
 Mapping the indicator helps reveal where climate-regulation potential is comparatively high or low.
-<!-- #endregion -->
 
-```python slideshow={"slide_type": "slide"} tags=["hide-input"] editable=true
+```python tags=["hide-input"]
 # Prepare the data and geographic context for the map
 
 # Select the indicator to visualize and the column containing city names
@@ -441,7 +396,7 @@ labels = gdf_wgs[gdf_wgs[name_col].isin(major_cities)]
 print ("Map Context Prepared!")
 ```
 
-```python slideshow={"slide_type": "slide"} editable=true tags=["hide-input"]
+```python tags=["hide-input"]
 # Create the map and set the figure size
 fig, ax = plt.subplots(figsize=(9, 9))
 
@@ -490,7 +445,6 @@ ax.set_axis_off()
 plt.show()
 ```
 
-<!-- #region editable=true slideshow={"slide_type": ""} deletable=true -->
 ### What does the map show?
 
 The indicator represents the **share of inhabitants benefiting from the cooling effect of urban green infrastructure**.
@@ -498,9 +452,8 @@ The indicator represents the **share of inhabitants benefiting from the cooling 
 The map reveals that this benefit varies between German cities. This shifts the focus from simply asking *where green infrastructure exists* to asking:
 
 > **How effectively does urban green infrastructure provide climate-regulation benefits to people?**
-<!-- #endregion -->
 
-<!-- #region slideshow={"slide_type": ""} editable=true deletable=true -->
+
 ---
 ## 6. From replication to exploration
 
@@ -511,9 +464,8 @@ Because the replication package provides reusable spatial data, we can explore a
 - Which cities show particularly high or low population benefit?
 - How do cities compare with each other?
 - What might these differences mean for urban green planning?
-<!-- #endregion -->
 
-```python slideshow={"slide_type": "slide"} editable=true tags=["hide-input"]
+```python tags=["hide-input"]
 # Select the 10 cities with the highest population benefit
 # and sort them for a clear horizontal bar chart
 top = gdf.nlargest(10, value_col).sort_values(value_col)
@@ -538,7 +490,6 @@ plt.tight_layout()
 plt.show()
 ```
 
-<!-- #region editable=true slideshow={"slide_type": ""} deletable=true -->
 ---
 ## Try it yourself
 
@@ -551,9 +502,8 @@ Try changing the analysis:
 - Explore another file from the replication package.
 
 > **Replication reproduces evidence. Reuse creates opportunities for new questions.**
-<!-- #endregion -->
 
-<!-- #region deletable=true editable=true slideshow={"slide_type": ""} -->
+
 ---
 ## Conclusion
 
@@ -564,9 +514,8 @@ This example moves from:
 Urban green infrastructure is not only about the amount of green space. Its relevance also depends on the **climate-regulation service it provides and the population that benefits from it**.
 
 The ioerDATA replication package makes this evidence accessible for reproduction, exploration, and further research.
-<!-- #endregion -->
 
-<!-- #region editable=true deletable=true slideshow={"slide_type": ""} -->
+
 ---
 ## Acknowledgements
 
@@ -574,8 +523,7 @@ This contribution builds on the broader [**ioerDATA training materials**](https:
 
 >The author gratefully acknowledges **Cruickshank, Claudia** for feedback and refinement & **Dunkel, Alexander** for technical support and earlier training resources.
 ---
-<!-- #endregion -->
 
-```python editable=true slideshow={"slide_type": ""}
+```python
 
 ```

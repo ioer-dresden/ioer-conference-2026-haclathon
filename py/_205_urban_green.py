@@ -1,6 +1,7 @@
 # ---
 # jupyter:
 #   jupytext:
+#     cell_metadata_filter: -all,tags
 #     text_representation:
 #       extension: .py
 #       format_name: percent
@@ -12,7 +13,7 @@
 #     name: python3
 # ---
 
-# %% editable=true deletable=true slideshow={"slide_type": ""} tags=["remove-cell"]
+# %% tags=["remove-cell"]
 # Run this cell to work in colab
 import sys, os
 from pathlib import Path
@@ -27,7 +28,7 @@ if 'google.colab' in sys.modules:
 pyexec = sys.executable
 # !../py/modules/pkginstall.sh "{pyexec}" geopandas matplotlib requests
 
-# %% [markdown] editable=true slideshow={"slide_type": ""} deletable=true
+# %% [markdown]
 # # 🌿 Urban Green Cooling Benifits with ioerDATA: From API to Insight
 #
 # * **Authors**: Marzan Tasnim Oyshi (IOER) & Maria Nieswand (IOER)
@@ -76,7 +77,7 @@ pyexec = sys.executable
 #
 # This notebook explores that question using an openly available research dataset.
 
-# %% [markdown] editable=true slideshow={"slide_type": ""} deletable=true
+# %% [markdown]
 # ---
 # ## 2. From publication to reusable research data
 #
@@ -101,7 +102,7 @@ pyexec = sys.executable
 #
 # Instead, we can directly inspect and reuse the underlying research data.
 
-# %% [markdown] editable=true slideshow={"slide_type": ""} deletable=true
+# %% [markdown]
 # ---
 # ## Reproducibility first
 #
@@ -116,7 +117,7 @@ pyexec = sys.executable
 #
 # The same data can then be reused for questions that were not necessarily part of the original publication.
 
-# %% [markdown] editable=true slideshow={"slide_type": ""} deletable=true
+# %% [markdown]
 # ---
 # ## 3. Access the replication package
 #
@@ -126,12 +127,12 @@ pyexec = sys.executable
 #
 # This is useful because the source of the data becomes part of the analysis itself.
 
-# %% [markdown] slideshow={"slide_type": ""} editable=true
+# %% [markdown]
 # ### Setup
 #
 # Import the libraries needed for this chapter
 
-# %% tags=["hide-input"] slideshow={"slide_type": "slide"} editable=true
+# %% tags=["hide-input"]
 #import cell
 import geopandas as gpd
 import matplotlib.pyplot as plt
@@ -150,14 +151,14 @@ from tqdm.auto import tqdm
 
 print("Installed libraries ✓")
 
-# %% [markdown] slideshow={"slide_type": ""} editable=true
+# %% [markdown]
 # ### Check the dataset contents
 #
 # Before downloading the data, we first query the ioerDATA API to see which files are included in the replication package.
 #
 # The request may take a few moments. A loading indicator will appear while the metadata is being retrieved.
 
-# %% slideshow={"slide_type": "slide"} editable=true tags=["hide-input"]
+# %% tags=["hide-input"]
 # DOI of the ioerDATA replication package
 dataset_doi = "doi:10.71830/AFW3N3"
 
@@ -187,7 +188,7 @@ print(f"✓ Done! Found {len(files)} files:\n")
 for item in files:
     print(f"  • {item['dataFile']['filename']}")
 
-# %% [markdown] deletable=true editable=true slideshow={"slide_type": ""}
+# %% [markdown]
 # ---
 # ## 3. Download the replication package
 #
@@ -203,7 +204,7 @@ for item in files:
 #
 # > ⚠️ **Keep your API token private.** Never save it in the notebook or commit it to GitHub.
 
-# %% slideshow={"slide_type": "slide"} editable=true tags=["hide-input"]
+# %% tags=["hide-input"]
 # ioerDATA Dataverse address and dataset DOI
 base_url = "https://data.fdz.ioer.de"
 persistent_id = "doi:10.71830/AFW3N3"
@@ -240,7 +241,7 @@ data_dir.mkdir(parents=True, exist_ok=True)
 print(f"✓ Ready! {len(files)} files found.")
 print(f"📁 Files will be stored in: {data_dir.resolve()}")
 
-# %% [markdown] slideshow={"slide_type": ""} editable=true
+# %% [markdown]
 # ### Download the dataset files
 #
 # The files are now downloaded to a local `data/raw` folder.
@@ -249,7 +250,7 @@ print(f"📁 Files will be stored in: {data_dir.resolve()}")
 #
 # If you are running this notebook in **Google Colab**, you can also package the downloaded files into a ZIP archive and download them to your computer.
 
-# %% slideshow={"slide_type": "slide"} tags=["hide-input"] editable=true
+# %% tags=["hide-input"]
 # Show where files will be stored
 print(f"📁 Download folder:\n{data_dir.resolve()}\n")
 
@@ -315,33 +316,7 @@ for i, item in enumerate(files, start=1):
 print("\n✅ Download process complete.")
 print(f"📁 Available files are stored in:\n{data_dir.resolve()}")
 
-# %% deletable=true tags=["hide-input"] slideshow={"slide_type": "slide"} editable=true
-for item in files:
-    file = item["dataFile"]
-    filename = file["filename"]
-    output = data_dir / filename
-
-    response = requests.get(
-        f"{base_url}/api/access/datafile/{file['id']}",
-        headers=headers,
-        stream=True
-    )
-
-    if response.status_code in (401, 403):
-        print(f"Skipped: {filename} — no permission")
-        continue
-
-    response.raise_for_status()
-
-    with open(output, "wb") as f:
-        for chunk in response.iter_content(1024 * 1024):
-            if chunk:
-                f.write(chunk)
-
-    access = "restricted" if item.get("restricted") else "public"
-    print(f"Downloaded: {filename} ({access})")
-
-# %% [markdown] slideshow={"slide_type": ""} editable=true
+# %% [markdown]
 # ---
 # ## FAIR Data in Practice
 #
@@ -355,13 +330,13 @@ for item in files:
 # > **FAIR does not necessarily mean open.**
 # > Restricted data can still be FAIR when access conditions are clearly described and authorised users can access the data through a transparent process.
 
-# %% [markdown] slideshow={"slide_type": ""} deletable=true editable=true
+# %% [markdown]
 # ---
 # ## 4. Load the spatial data
 #
 # The main spatial dataset is stored as a GeoPackage. We load it with GeoPandas and inspect the available indicators before mapping them.
 
-# %% editable=true slideshow={"slide_type": "slide"} tags=["hide-input"]
+# %% tags=["hide-input"]
 # Define the path to the downloaded GeoPackage
 gpkg_path = data_dir / "climate_regulation_in_cities.gpkg"
 
@@ -375,16 +350,16 @@ print(f"CRS: {gdf.crs}")
 # Preview the first five rows
 gdf.head()
 
-# %% [markdown] editable=true slideshow={"slide_type": ""} deletable=true
+# %% [markdown]
 # This is the checkpoint where you identify the exact columns for:
 #
 # >city name, cooling capacity, population benefit
 
-# %% deletable=true tags=["hide-input"] editable=true slideshow={"slide_type": "slide"}
+# %% tags=["hide-input"]
 # List all attribute columns available in the spatial dataset
 gdf.columns.tolist()
 
-# %% [markdown] editable=true deletable=true slideshow={"slide_type": ""}
+# %% [markdown]
 # ---
 # ## 5. Where is climate-regulation capacity high?
 #
@@ -392,7 +367,7 @@ gdf.columns.tolist()
 #
 # Mapping the indicator helps reveal where climate-regulation potential is comparatively high or low.
 
-# %% slideshow={"slide_type": "slide"} tags=["hide-input"] editable=true
+# %% tags=["hide-input"]
 # Prepare the data and geographic context for the map
 
 # Select the indicator to visualize and the column containing city names
@@ -420,7 +395,7 @@ major_cities = {
 labels = gdf_wgs[gdf_wgs[name_col].isin(major_cities)]
 print ("Map Context Prepared!")
 
-# %% slideshow={"slide_type": "slide"} editable=true tags=["hide-input"]
+# %% tags=["hide-input"]
 # Create the map and set the figure size
 fig, ax = plt.subplots(figsize=(9, 9))
 
@@ -468,7 +443,7 @@ ax.set_axis_off()
 # Display the finished map
 plt.show()
 
-# %% [markdown] editable=true slideshow={"slide_type": ""} deletable=true
+# %% [markdown]
 # ### What does the map show?
 #
 # The indicator represents the **share of inhabitants benefiting from the cooling effect of urban green infrastructure**.
@@ -477,7 +452,7 @@ plt.show()
 #
 # > **How effectively does urban green infrastructure provide climate-regulation benefits to people?**
 
-# %% [markdown] slideshow={"slide_type": ""} editable=true deletable=true
+# %% [markdown]
 # ---
 # ## 6. From replication to exploration
 #
@@ -489,7 +464,7 @@ plt.show()
 # - How do cities compare with each other?
 # - What might these differences mean for urban green planning?
 
-# %% slideshow={"slide_type": "slide"} editable=true tags=["hide-input"]
+# %% tags=["hide-input"]
 # Select the 10 cities with the highest population benefit
 # and sort them for a clear horizontal bar chart
 top = gdf.nlargest(10, value_col).sort_values(value_col)
@@ -513,7 +488,7 @@ plt.tight_layout()
 # Display the finished chart
 plt.show()
 
-# %% [markdown] editable=true slideshow={"slide_type": ""} deletable=true
+# %% [markdown]
 # ---
 # ## Try it yourself
 #
@@ -527,7 +502,7 @@ plt.show()
 #
 # > **Replication reproduces evidence. Reuse creates opportunities for new questions.**
 
-# %% [markdown] deletable=true editable=true slideshow={"slide_type": ""}
+# %% [markdown]
 # ---
 # ## Conclusion
 #
@@ -539,7 +514,7 @@ plt.show()
 #
 # The ioerDATA replication package makes this evidence accessible for reproduction, exploration, and further research.
 
-# %% [markdown] editable=true deletable=true slideshow={"slide_type": ""}
+# %% [markdown]
 # ---
 # ## Acknowledgements
 #
@@ -548,4 +523,4 @@ plt.show()
 # >The author gratefully acknowledges **Cruickshank, Claudia** for feedback and refinement & **Dunkel, Alexander** for technical support and earlier training resources.
 # ---
 
-# %% editable=true slideshow={"slide_type": ""}
+# %%
