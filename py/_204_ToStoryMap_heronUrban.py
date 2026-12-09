@@ -1,11 +1,12 @@
 # ---
 # jupyter:
 #   jupytext:
+#     cell_metadata_filter: -all,tags
 #     text_representation:
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.5
+#       jupytext_version: 1.19.7
 #   kernelspec:
 #     display_name: .venv
 #     language: python
@@ -16,7 +17,7 @@
 # # A Story Map about Herons
 
 # %% [markdown]
-# * **Authors**: Gongmingyue Tang (IOER)
+# * **Authors**: Gongmingyue Tang (IOER) 
 #
 # ```{warning}
 # This chapter is a work in progress.
@@ -69,7 +70,7 @@
 # Import the libraries needed for this chapter
 #
 
-# %% tags=["hide-input"] jupyter={"source_hidden": true}
+# %% tags=["hide-input"]
 import json
 import math
 import os
@@ -236,7 +237,7 @@ chapter1 = write_chapter(title = chapter_title,
 # `chapter_preview` draws the text card over a map. The purpose is to preview the
 # layout and decide the map position more easily. It does not read the
 # chapter's `data` or `wmslayer` keys, so a preview is only honest if the map
-# handed to it carries the layers that chapter actually uses.
+# handed to it carries the layers that chapter actually uses. 
 
 # %%
 chapter_preview(chapter1, m_world)
@@ -443,12 +444,12 @@ for s in sorted(species, key=lambda s: -(s["values"] > THRESHOLD).mean()):
 # %% [markdown]
 # #### Charts: heron counts and urban ranking
 #
-# Let's visualise the results as charts. Record counts span from 113,000 grey herons to 607 little bitterns, so the axis is set as logarithmic.
+# Let's visualise the results as charts. Record counts span from 113,000 grey herons to 607 little bitterns, so the axis is set as logarithmic. 
 # On a linear axis the six rarer species would be invisible slivers next to the grey heron.
 #
-# I coloured three species: the two ends of that comparison, and one in between.
-# The grey heron is recorded in built-up places most often and the purple heron least often,
-# while the night heron is scarce in Germany and still comes second.
+# I coloured three species: the two ends of that comparison, and one in between. 
+# The grey heron is recorded in built-up places most often and the purple heron least often, 
+# while the night heron is scarce in Germany and still comes second. 
 # The same palette is used on the map.
 
 # %%
@@ -473,7 +474,7 @@ fig.patch.set_facecolor("white")
 ax.set_facecolor("white")
 
 ax.barh(names, counts, height=0.62, color=[colour_of(n) for n in names])
-ax.set_xscale("log")
+ax.set_xscale("log")          
 ax.set_xlim(400, 500000)
 
 # add value labels
@@ -640,7 +641,7 @@ DOT_SIZE = ["interpolate", ["linear"], ["zoom"], 5, 2.2, 10, 5]
 
 species_layer = geojson_layer(
     "assets/heron_points.geojson",
-    colour = SPECIES_COLOUR,
+    colour = SPECIES_COLOUR,        
     colour_default = "#b9b7b0",
     size = DOT_SIZE,
     stroke = 0.6,
@@ -714,8 +715,8 @@ builtup_layer = geojson_layer(
     colour = builtup_colour,
     size = DOT_SIZE,
     stroke = 0.6,
-    layer_id = "heron_builtup",
-    source_id = "heron_dots")     # same layer used as last chapter
+    layer_id = "heron_builtup",     
+    source_id = "heron_dots")     # same layer used as last chapter   
 
 chapter_urbanity = write_chapter(
     title = "Not every heron nests in town",
@@ -808,7 +809,7 @@ chapter_preview(chapter_urbanity, m_urbanity)
 # #### Story Chapter 5: one park, tree by tree
 #
 # And here are the results as geojson: a habitat suitability index for 1,371 individual
-# trees in a neighbourhood in Munich.
+# trees in a neighbourhood in Munich. 
 #
 # The processing steps will later be shared.
 

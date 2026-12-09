@@ -1,18 +1,19 @@
 # ---
 # jupyter:
 #   jupytext:
+#     cell_metadata_filter: -all,tags
 #     text_representation:
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.5
+#       jupytext_version: 1.19.7
 #   kernelspec:
 #     display_name: Python 3 (ipykernel)
 #     language: python
 #     name: python3
 # ---
 
-# %% [markdown] editable=true slideshow={"slide_type": ""}
+# %% [markdown]
 # # Thank You!
 #
 # This collaborative environment and the **Conference Hack** format were made possible by the support of the **4th IOER Conference "Space & Transformation"** organization team and the **IOER Research Data Centre (IOER FDZ)**.
@@ -37,25 +38,25 @@
 #
 # ## Contact
 #
-# **Leibniz Institute of Ecological Urban and Regional Development (IOER)**
-# IOER Research Data Centre (IOER FDZ)
+# **Leibniz Institute of Ecological Urban and Regional Development (IOER)**  
+# IOER Research Data Centre (IOER FDZ)  
 # Weberplatz 1, 01217 Dresden, Germany
 #
-# URL: [https://ioer-fdz.de/en](https://ioer-fdz.de/en)
+# URL: [https://ioer-fdz.de/en](https://ioer-fdz.de/en)  
 # E-Mail: fdz@ioer.de
 
 # %% [markdown]
 # ### Contact persons
 #
-# Prof. Dr.-Ing. Martin Behnisch
-# m.behnisch@ioer.de
-# phone +49 351 4679 205
+# Prof. Dr.-Ing. Martin Behnisch  
+# m.behnisch@ioer.de  
+# phone +49 351 4679 205  
 #
-# M.A. Saskia Hofmann  (Conference Organisation Team)
+# M.A. Saskia Hofmann  (Conference Organisation Team)  
 # s.hofmann@ioer.de
 #
-# Dr.-Ing. Alexander Dunkel  (Technical Setup)
-# a.dunkel@ioer.de
+# Dr.-Ing. Alexander Dunkel  (Technical Setup)  
+# a.dunkel@ioer.de  
 # phone +49 351 4679 148
 
 # %%

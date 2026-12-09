@@ -1,11 +1,12 @@
 ---
 jupyter:
   jupytext:
+    cell_metadata_filter: -all,tags
     text_representation:
       extension: .md
       format_name: markdown
       format_version: '1.3'
-      jupytext_version: 1.19.5
+      jupytext_version: 1.19.7
   kernelspec:
     display_name: .venv
     language: python
@@ -68,7 +69,7 @@ So I wanted to make a story map about them. And I have the data from the starter
 Import the libraries needed for this chapter
 
 
-```python tags=["hide-input"] jupyter={"source_hidden": true}
+```python tags=["hide-input"]
 import json
 import math
 import os
