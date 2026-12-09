@@ -33,7 +33,7 @@ Most importantly, we thank **you**, the participants of the HaCLAthon. Your code
 
 We hope that this Jupyter Book is not a static output, but remains a resource for the community, evolving even after the conference concludes.
 
-Please [let us know](mailto:fdz@ioer.de) what you think of this initiative. If you are inspired to contribute further, please check the [Contributing section](../CONTRIBUTING).
+Please [let us know](mailto:fdz@ioer.de) what you think of this initiative. If you are inspired to contribute further, please check the [Contributing section](../DEVELOPERS).
 
 ## Contact
 

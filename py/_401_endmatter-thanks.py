@@ -33,29 +33,29 @@
 #
 # We hope that this Jupyter Book is not a static output, but remains a resource for the community, evolving even after the conference concludes.
 #
-# Please [let us know](mailto:fdz@ioer.de) what you think of this initiative. If you are inspired to contribute further, please check the [Contributing section](../CONTRIBUTING).
+# Please [let us know](mailto:fdz@ioer.de) what you think of this initiative. If you are inspired to contribute further, please check the [Contributing section](../DEVELOPERS).
 #
 # ## Contact
 #
-# **Leibniz Institute of Ecological Urban and Regional Development (IOER)**  
-# IOER Research Data Centre (IOER FDZ)  
+# **Leibniz Institute of Ecological Urban and Regional Development (IOER)**
+# IOER Research Data Centre (IOER FDZ)
 # Weberplatz 1, 01217 Dresden, Germany
 #
-# URL: [https://ioer-fdz.de/en](https://ioer-fdz.de/en)  
+# URL: [https://ioer-fdz.de/en](https://ioer-fdz.de/en)
 # E-Mail: fdz@ioer.de
 
 # %% [markdown]
 # ### Contact persons
 #
-# Prof. Dr.-Ing. Martin Behnisch  
-# m.behnisch@ioer.de  
-# phone +49 351 4679 205  
+# Prof. Dr.-Ing. Martin Behnisch
+# m.behnisch@ioer.de
+# phone +49 351 4679 205
 #
-# M.A. Saskia Hofmann  (Conference Organisation Team)  
+# M.A. Saskia Hofmann  (Conference Organisation Team)
 # s.hofmann@ioer.de
 #
-# Dr.-Ing. Alexander Dunkel  (Technical Setup)  
-# a.dunkel@ioer.de  
+# Dr.-Ing. Alexander Dunkel  (Technical Setup)
+# a.dunkel@ioer.de
 # phone +49 351 4679 148
 
 # %%

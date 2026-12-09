@@ -35,7 +35,7 @@ print(f"Current Kernel {pyexec}")
 # %% [markdown] editable=true slideshow={"slide_type": ""}
 # ```{admonition} Summary
 # :class: hint
-# In this section, we will retrieve biodiversity data from GBIF/LAND. 
+# In this section, we will retrieve biodiversity data from GBIF/LAND.
 #
 # This section covers:
 #
@@ -59,11 +59,11 @@ print(f"Current Kernel {pyexec}")
 # ```
 
 # %% [markdown] editable=true slideshow={"slide_type": ""}
-# LAND uses the [GBIF Application Programming Interface (API)](https://techdocs.gbif.org/en/openapi/) to provide standardized ways to access biodiversity data. 
+# LAND uses the [GBIF Application Programming Interface (API)](https://techdocs.gbif.org/en/openapi/) to provide standardized ways to access biodiversity data.
 #
 # Retrieving data from APIs requires a specific syntax, which varies for each service. Here are two key concepts:
 #
-# - **Endpoint**: APIs commonly provide URLs (endpoints) that return structured data (e.g., in JSON format). The base URL for the GBIF API is [https://api.gbif.org/](https://api.gbif.org/). 
+# - **Endpoint**: APIs commonly provide URLs (endpoints) that return structured data (e.g., in JSON format). The base URL for the GBIF API is [https://api.gbif.org/](https://api.gbif.org/).
 # - **Authentication**: Some APIs require authentication (such as API keys or OAuth tokens), while others - like GBIF- allow limited access without authentication.
 #
 #
@@ -90,7 +90,7 @@ print(f"Current Kernel {pyexec}")
 # The [GBIF Species API section](https://techdocs.gbif.org/en/openapi/v1/species#/Searching%20names/searchNames) allows to try the API directly in a web browser.
 #
 # 1. Go to <a href="https://techdocs.gbif.org/en/openapi/v1/species#/Searching%20names/searchNames">https://techdocs.gbif.org/en/openapi/v1/species#/Searching%20names/searchNames</a> and use the general species search for "English Sparrow".
-# 2. Enter `English Sparrow` in the parameter field labeled `q`, which has the explaination: *"The value for this parameter can be a simple word or a phrase. Wildcards are not supported"* (Hint: The parameter field is located in the middle of the webpage). 
+# 2. Enter `English Sparrow` in the parameter field labeled `q`, which has the explaination: *"The value for this parameter can be a simple word or a phrase. Wildcards are not supported"* (Hint: The parameter field is located in the middle of the webpage).
 #
 # We also specify a dataset to check this taxon. In this case, we use the base [GBIF Backbone Taxonomy](https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c).
 #
@@ -98,7 +98,7 @@ print(f"Current Kernel {pyexec}")
 
 # %% [markdown] editable=true slideshow={"slide_type": ""}
 # ```{admonition} Important caveat: The ambiguity of common names in taxonomic mapping
-# :class:warning
+# :class: warning
 #
 # The next step, where we map the common name "English sparrow" to the scientific name *Passer domesticus* using the GBIF API, is a simplified example for illustrative purposes in this workshop.
 #
@@ -151,7 +151,7 @@ json_data = json.loads(response.text)
 print(json.dumps(json_data, indent=2)[0:1000])
 
 # %% [markdown] slideshow={"slide_type": ""} editable=true
-# The answer, `Passer domesticus`, is hidden in the nested JSON response. 
+# The answer, `Passer domesticus`, is hidden in the nested JSON response.
 # (content:references:nub-id)=
 
 # %% [markdown] editable=true slideshow={"slide_type": ""}
@@ -186,7 +186,7 @@ print(taxon_id)
 # %% [markdown] editable=true slideshow={"slide_type": ""}
 # ### Finding species observations
 #
-# Now, we want to find species observations of `Passer domesticus` (English Sparrow). 
+# Now, we want to find species observations of `Passer domesticus` (English Sparrow).
 #
 # Species observations can be previewed in the [LAND Occurrence Search](https://land.gbif.de/occurrence/search/) geo viewer. To see results for `Passer domesticus`, use the search function or click [here](https://land.gbif.de/occurrence/search/?taxonKey=5231190&view=MAP). Another option is to use the unique taxon ID `5231190` instead of the scientific name.
 #
@@ -267,15 +267,15 @@ tools.package_report(root_packages)
 # %% [markdown] slideshow={"slide_type": ""} editable=true
 # **Define parameters**
 #
-# To make Jupyter Notebooks easier to use and share, important parameters affecting processing are defined at the top and written in CAPITAL LETTERS ([a common Python convention](https://peps.python.org/pep-0008/)). 
+# To make Jupyter Notebooks easier to use and share, important parameters affecting processing are defined at the top and written in CAPITAL LETTERS ([a common Python convention](https://peps.python.org/pep-0008/)).
 #
 # In this workflow, we define two key parameters:
 # - The `SPECIES` we want to study
-# - The spatial `FOCUS_STATE` under analysis 
+# - The spatial `FOCUS_STATE` under analysis
 # - The GBIF dataset key, we use the base [GBIF Backbone Taxonomy](https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c) dataset, found in our query above
 
 # %% slideshow={"slide_type": ""} editable=true
-# Common name of the species for which we query occurrence data 
+# Common name of the species for which we query occurrence data
 SPECIES = "English Sparrow"
 # GBIF Dataset key
 GBIF_DATASET_KEY = "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c"
@@ -423,7 +423,7 @@ json_data["results"][0]
 # %% [markdown] editable=true slideshow={"slide_type": ""}
 # **Extracting coordinates**
 #
-# Each occurrence record contains longitude (`decimalLongitude`) and latitude (`decimalLatitude`) values. 
+# Each occurrence record contains longitude (`decimalLongitude`) and latitude (`decimalLatitude`) values.
 # We use [list comprehension](https://docs.python.org/3.8/tutorial/datastructures.html#list-comprehensions) to extract them:
 
 # %% slideshow={"slide_type": ""} editable=true
@@ -439,9 +439,9 @@ coordinates
 # ```
 
 # %% [markdown] slideshow={"slide_type": ""} editable=true
-# **Converting coordinates to a GeoDataFrame** 
+# **Converting coordinates to a GeoDataFrame**
 #
-# To visualize these points on a map, we need to t convert the list of coordinates into `shapely.Point` objects and store them in a GeoDataFrame using the `geopandas` package. We also assign a global coordinate reference system  (CRS). 
+# To visualize these points on a map, we need to t convert the list of coordinates into `shapely.Point` objects and store them in a GeoDataFrame using the `geopandas` package. We also assign a global coordinate reference system  (CRS).
 #
 # - `Point(x, y)`: Creates a point object from longitude (`x`) and latitude (`y`).
 # - `gp.GeoDataFrame(geometry=geometry)`: Converts the list of points into a GeoDataFrame.
@@ -500,7 +500,7 @@ ax.set_axis_off()
 # - Each query can return a maximum of `300` results.
 # - The total number of results for unauthenticated queries is `100,000`. For larger datasets, the GBIF asynchronous download service is recommended.
 #
-# Additionally, we apply the following constraints: 
+# Additionally, we apply the following constraints:
 # - The query is restricted to Saxony using a geospatial bounding box..
 # - Results are stored as a CSV, a widely used, accessible, and portable format. However, other formats, such as [Python DataFrame pickles](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_pickle.html), can also be used.
 
@@ -518,9 +518,9 @@ WORK_DIR.mkdir(exist_ok=True)               # Create directory if it doesn't exi
 
 # Load world countries' geometry and extract Saxony
 de_shapes = tools.get_shapes(
-    "de", shape_dir=WORK_DIR / "shapes")   
-de_shapes.to_crs(CRS_PROJ, inplace=True)    
-sachsen = de_shapes[                        
+    "de", shape_dir=WORK_DIR / "shapes")
+de_shapes.to_crs(CRS_PROJ, inplace=True)
+sachsen = de_shapes[
     de_shapes.index == FOCUS_STATE]         # Saxony
 
 # %% [markdown] slideshow={"slide_type": ""} editable=true
@@ -557,8 +557,8 @@ sachsen_proj.to_file(OUTPUT / 'saxony.gpkg')
 # 1. Convert the shape to WGS 1984 (`epsg:4326`), as the API requires coordinates in Decimal Degrees.
 # 2. Use the [`.bounds` property of the GeoDataFrame](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.html) to get the bounding box.
 # 3. Retrieve coordinates using [`.values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.values.html).
-# 4. Apply [`.squeeze()` function](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.squeeze.html#pandas.DataFrame.squeeze) to simplify access to the four bounding box corners. 
-#    
+# 4. Apply [`.squeeze()` function](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.squeeze.html#pandas.DataFrame.squeeze) to simplify access to the four bounding box corners.
+#
 # (content:references:glue-example)=
 
 # %% editable=true slideshow={"slide_type": ""}
@@ -674,7 +674,7 @@ display(Markdown(f"Test the above API query in your browser by clicking on it. Y
 # %% editable=true slideshow={"slide_type": ""}
 def query_gbif_occurrences(query_url, params):
     """Perform an API call and attach results to dataframe
-    
+
     Steps:
     1. Request occurrences
     2. Raise an error for bad responses
@@ -723,7 +723,7 @@ if taxon_key == 5231190:
 cache_file = OUTPUT / "occurrences_query.csv"
 if cache_file.exists():
     # do not query again if already queried;
-    # load cache instead; 
+    # load cache instead;
     # infer data types by loading all data at once (low_memory=False)
     df = pd.read_csv(cache_file, low_memory=False)
     print("Loaded file from cache")
@@ -761,7 +761,7 @@ else:
 # Before storing, we rename columns to `lat` (Latitude) and `lng` (Longitude).
 
 # %% [markdown] editable=true slideshow={"slide_type": ""}
-# :::{tip} Cache results as CSV file. 
+# :::{tip} Cache results as CSV file.
 # This is generally a good idea. As described above, it helps both to conserve limited API resources and to develop code faster (since you won't need to repeatedly query results over and over again).
 # :::
 
@@ -821,7 +821,7 @@ gv_layers = hv.Overlay(
 # %% [markdown] editable=true slideshow={"slide_type": ""}
 # **Final adjustments**
 #
-# Before we visualize the Geoviews layer we created above, we apply some further tweaks below:  
+# Before we visualize the Geoviews layer we created above, we apply some further tweaks below:
 # - Activate zooming with  the scroll wheel as a default.
 # - Zoom to Saxony and the data boundaries.
 # - Ensure the correct projection is used (Web Mercator).

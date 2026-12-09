@@ -107,7 +107,7 @@ We also specify a dataset to check this taxon. In this case, we use the base [GB
 
 <!-- #region editable=true slideshow={"slide_type": ""} -->
 ```{admonition} Important caveat: The ambiguity of common names in taxonomic mapping
-:class:warning
+:class: warning
 
 The next step, where we map the common name "English sparrow" to the scientific name *Passer domesticus* using the GBIF API, is a simplified example for illustrative purposes in this workshop.
 

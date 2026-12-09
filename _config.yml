@@ -83,6 +83,4 @@ sphinx:
     html_extra_path           : ['resources/html',]
     suppress_warnings         : ['nbsphinx',]
     myst_heading_anchors      : 3
-    bibtex_bibliography_style : apa
     bibtex_reference_style    : author_year_round_custom
-    

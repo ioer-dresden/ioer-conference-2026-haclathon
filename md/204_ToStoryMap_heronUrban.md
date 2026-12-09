@@ -104,7 +104,7 @@ Path("assets").mkdir(exist_ok=True)
 
 
 ### Starting data exploration
-I started with the big picture: where herons live around the world. Herons are the family *Ardeidae*, so I search GBIF for the taxon key under that name (see the [detailed tutorial](#accessing-biodiversity-data)). Caching the result keeps the notebook from asking the API the same question twice.
+I started with the big picture: where herons live around the world. Herons are the family *Ardeidae*, so I search GBIF for the taxon key under that name (see the [detailed tutorial](103_data_retrieval_gbif)). Caching the result keeps the notebook from asking the API the same question twice.
 
 ```python
 CACHE_PATH = Path.cwd() / "raw" / "gbif_Taxon_Ardeidaes.json"

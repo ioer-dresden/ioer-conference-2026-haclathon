@@ -46,7 +46,7 @@ We follow the open-science principles of the **CRediT (Contributor Roles Taxonom
   *Chapter:* [202: Settlement Delineation with IBTool](notebooks/202_settlement_delineation_ibtool)  
   *Roles:* QGIS Plugin Development, Workflow Tutorial, Settlement Monitoring Methodology.
 * **Markus Münzinger & Martin Behnisch**  
-  *Chapter:* [203: From Footprints to Building Stock Insights](notebooks/203_footprints_to_building_stock_insights)  
+  *Chapter:* [203: From Footprints to Building Stock Insights](md/203_footprints_to_building_stock_insights)  
   *Roles:* 3D Building Metrics, Spatial Lorenz/Gini Modeling, Decision-Support Pipeline.
 * **Gongmingyue Tang**  
   *Chapter:* [204: A Story Map about Herons](notebooks/204_ToStoryMap_heronUrban)  
@@ -55,7 +55,7 @@ We follow the open-science principles of the **CRediT (Contributor Roles Taxonom
   *Chapter:* [205: Urban Green Cooling Benefits with ioerDATA](notebooks/205_urban_green)  
   *Roles:* ioerDATA Replication Package, Urban Climate Regulation Analysis, Gamified Learning Workflow.
 * **Dr. Sujit Kumar Sikder & Sukanto Das** 
-  *Chapter:* 6: NetZero Urban Mobility Insight(notebooks/206_netzero_urban_mobility_insight)
+  *Chapter:* 6: [206: NetZero Urban Mobility Insight](notebooks/206a_netzero_urban_mobility_insight)
   *Roles:* GTFS Transit Data, Urban Mobility Modeling, Net-Zero Indicators.
 
 ---

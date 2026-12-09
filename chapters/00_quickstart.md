@@ -38,7 +38,7 @@ You do not need to be a developer to contribute. Choose the path that fits your 
 > Browser <abbr title="Content Management System">CMS</abbr>.
 **Best for:** Direct text editing in the browser.
 *   **Workflow:** Log in with GitHub, make text changes in a visual editor, and click "Save."  
-**[Read the Guide for Writers](01_guide_writers.md)**
+**[Read the Guide for Writers](chapters/01_guide_writers.md)**
 :::
 
 ::::
