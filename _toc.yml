@@ -21,8 +21,6 @@ parts:
         title: IOER Monitor API
       - file: notebooks/103_data_retrieval_gbif
         title: Biodiversity Data (GBIF API)
-      - file: notebooks/104_more
-        title: More Jump-Start Datasets
 
 # ---------------------------------------------------------------
 # PART II: CONTRIBUTIONS
