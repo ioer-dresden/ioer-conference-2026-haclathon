@@ -117,13 +117,12 @@ li.toctree-l1.current.active {
     background-color: #70A401;
 }
 
-/* Import Inter font styles
+/* Import Inter font styles (woff2 only)
    https://github.com/rsms/inter/releases/tag/v4.1 */
 
 @font-face {
     font-family: "Inter";
-    src: url("inter/Inter-Regular.woff2") format("woff2"),
-        url("inter/Inter-Regular.woff") format("woff");
+    src: url("inter/Inter-Regular.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -131,8 +130,15 @@ li.toctree-l1.current.active {
 
 @font-face {
     font-family: "Inter";
-    src: url("inter/Inter-Bold.woff2") format("woff2"),
-        url("inter/Inter-Bold.woff") format("woff");
+    src: url("inter/Inter-Italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("inter/Inter-Bold.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -140,19 +146,9 @@ li.toctree-l1.current.active {
 
 @font-face {
     font-family: "Inter";
-    src: url("inter/Inter-Bold.woff2") format("woff2"),
-        url("inter/Inter-Bold.woff") format("woff");
-    font-weight: bold;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Inter";
-    src: url("inter/Inter-Regular.woff2") format("woff2"),
-        url("inter/Inter-Regular.woff") format("woff");
-    font-weight: normal;
-    font-style: normal;
+    src: url("inter/Inter-BoldItalic.woff2") format("woff2");
+    font-weight: 700;
+    font-style: italic;
     font-display: swap;
 }
 
@@ -185,11 +181,11 @@ a.reference.external::after {
 }
 
 /* =========================================================
-   GROUP 2 FIXES (Accessibility, Branding, and Layout) 
+   GROUP 2 FIXES (Accessibility, Branding, and Layout)
    ========================================================= */
 
 /* 1. Square Bullet Points */
-/* Applies IOER branding (square bullets) only to content lists, 
+/* Applies IOER branding (square bullets) only to content lists,
    ignoring the sidebar navigation lists */
 .bd-article ul {
     list-style-type: square;
@@ -200,12 +196,12 @@ a.reference.external::after {
 html[data-theme="light"] .search-button__default-text,
 html[data-theme="light"] .search-button-field i,
 html[data-theme="light"] .search-button-field svg {
-    color: #333333 !important; 
+    color: #333333 !important;
 }
 html[data-theme="dark"] .search-button__default-text,
 html[data-theme="dark"] .search-button-field i,
 html[data-theme="dark"] .search-button-field svg {
-    color: #ffffff !important; 
+    color: #ffffff !important;
 }
 
 /* 3. Top-Left Logos Cut-off (Firefox/Windows 11) */
