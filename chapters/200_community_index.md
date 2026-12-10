@@ -37,5 +37,4 @@ Badges indicate the technical format of each contribution:
 ```{bibliography}
 :style: unsrt
 :filter: docname in docnames
-:keyprefix: ch200-
 ```
