@@ -7,6 +7,19 @@
 
 
  
+## v0.25.0 (2026-12-10)
+ 
+### Features
+ 
+
+
+- Revise intro after conference ([`7b8fe63`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/7b8fe63a7f39707498e72c7bbc254d9cf3d98a20))
+
+
+
+ 
+ 
+ 
 ## v0.24.1 (2026-12-10)
  
 ### Bug fixes
