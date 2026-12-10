@@ -43,7 +43,7 @@ We follow the open-science principles of the **CRediT (Contributor Roles Taxonom
   *Chapter:* [201: Digital Landscape Traces](notebooks/201_digital_landscape_traces)  
   *Roles:* Conceptualization, Python/Datashader Analysis, Data Storytelling.
 * **Oliver Harig**  
-  *Chapter:* [202: Settlement Delineation with IBTool](notebooks/202_settlement_delineation_ibtool)  
+  *Chapter:* [202: Settlement Delineation with IBTool](md/202_settlement_delineation_ibtool)  
   *Roles:* QGIS Plugin Development, Workflow Tutorial, Settlement Monitoring Methodology.
 * **Markus Münzinger & Martin Behnisch**  
   *Chapter:* [203: From Footprints to Building Stock Insights](md/203_footprints_to_building_stock_insights)  

@@ -51,8 +51,8 @@
 
 # %% [markdown]
 # ### The Inspiration and Storyline Sketch
-
-# %% [markdown]
+#
+#
 # ```{dropdown} My personal motivation (inspiration) for the story
 # I was so obsessed with night heron memes on social media, and then found out these birds are actually kind of famous for moving into cities. Quite a few species in the heron family have become proper city birds. They nest in park trees, fish in canals, and hang around people without much fuss. Urban ecologists call them *urban adapters*. They don't just put up with a city, they make a living in it.
 #
