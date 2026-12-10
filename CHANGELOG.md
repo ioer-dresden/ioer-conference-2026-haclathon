@@ -7,6 +7,129 @@
 
 
  
+## v0.24.1 (2026-12-10)
+ 
+### Bug fixes
+ 
+
+
+- Add key prefixes for bibliography ([`7bede44`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/7bede4478b8177862b6616ae982af4d83518622b))
+
+
+
+ 
+
+
+- Typo and empty cell ([`154498d`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/154498de6f9724ae98835bc6afc80660d03ae3af))
+
+
+
+ 
+ 
+### Chores
+ 
+
+
+- Merge book cleanup and broken link fixes ([`0ec2f86`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/0ec2f8623beed0e550f7f48b4e949e3b5bb284e5))
+
+
+
+ 
+
+
+- **theme,env**: Clean inter font-face rules and align binder env with all chapters ([`f0d9f33`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/f0d9f33c35f88c4dad381f89330254b52d90a274))
+
+
+
+ 
+
+
+- Remove unused legacy notebooks, assets, fonts, and sveltia bundle ([`19daf86`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/19daf86cbe9f06073d87afbaa4f535f04be9b832))
+
+
+
+ 
+
+
+- Prevent tags from being reordered by jupytext and polluting git commits; limit jupytext to relevant tags only ([`0a4dc06`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/0a4dc063c37a7d489c7f959a9e65490b38d0e85e))
+
+
+
+ 
+
+
+- **chapter206**: Register 206a and 206b in toc ([`9eaf6cf`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/9eaf6cfdab27fbd5440744357d2fbb534246366c))
+
+
+
+ 
+ 
+### Style
+ 
+
+
+- Warning-admonition; sync formats for 206 ([`c82b3bf`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/c82b3bfdc6150c4201435e9efc59b73a86945b9f))
+
+
+
+ 
+ 
+### Documentation
+ 
+
+
+- **205**: Remove redundant download cell and clean cell metadata (mr !9) ([`0704b84`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/0704b84363219e2dc53474dd45b96b426f9113a3))
+
+
+
+ 
+
+
+- Remove redundancy ([`97e9d2d`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/97e9d2d02872091c7c7a4173adcbe562cb348218))
+
+
+
+ 
+ 
+### Refactoring
+ 
+
+
+- Remove chapter prefixes ([`5d9932a`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/5d9932ac2a92571fb8e21152489aa1340973774d))
+
+
+
+ 
+
+
+- Update community index after conference; sum up ([`7612735`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/761273598c6bfdf91015476f1eea6b5c04287654))
+
+
+
+ 
+
+
+- Fix build warnings; sync ipynb/md ([`95aaeb5`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/95aaeb519b3762bb2781c305f019eb019fac5956))
+
+
+
+ 
+
+
+- Address a number of jupyter book build warnings ([`cb59143`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/cb591431966b776ff9ae4b9cf49cb25a5a0cc475))
+
+
+
+ 
+
+
+- Remove unused jump-starts datasets ([`a4e4314`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/a4e43140aa2f41ea77ae5cea4d9a361cca30c19f))
+
+
+
+ 
+ 
+ 
 ## v0.24.0 (2026-09-14)
  
 ### Bug fixes
