@@ -7,6 +7,19 @@
 
 
  
+## v0.25.2 (2026-12-10)
+ 
+### Bug fixes
+ 
+
+
+- Typo ([`2916b28`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/2916b2883d92bb2b93b631928bd3ac4bc4a31b63))
+
+
+
+ 
+ 
+ 
 ## v0.25.1 (2026-12-10)
  
 ### Bug fixes
