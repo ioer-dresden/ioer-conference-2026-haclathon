@@ -1,11 +1,12 @@
 ---
 jupyter:
   jupytext:
+    cell_metadata_filter: -all,tags
     text_representation:
       extension: .md
       format_name: markdown
       format_version: '1.3'
-      jupytext_version: 1.19.5
+      jupytext_version: 1.19.7
   kernelspec:
     display_name: .venv
     language: python
@@ -68,7 +69,7 @@ So I wanted to make a story map about them. And I have the data from the starter
 Import the libraries needed for this chapter
 
 
-```python tags=["hide-input"] jupyter={"source_hidden": true}
+```python tags=["hide-input"]
 import json
 import math
 import os
@@ -104,7 +105,7 @@ Path("assets").mkdir(exist_ok=True)
 
 
 ### Starting data exploration
-I started with the big picture: where herons live around the world. Herons are the family *Ardeidae*, so I search GBIF for the taxon key under that name (see the [detailed tutorial](#accessing-biodiversity-data)). Caching the result keeps the notebook from asking the API the same question twice.
+I started with the big picture: where herons live around the world. Herons are the family *Ardeidae*, so I search GBIF for the taxon key under that name (see the [detailed tutorial](103_data_retrieval_gbif)). Caching the result keeps the notebook from asking the API the same question twice.
 
 ```python
 CACHE_PATH = Path.cwd() / "raw" / "gbif_Taxon_Ardeidaes.json"

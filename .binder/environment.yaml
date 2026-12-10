@@ -3,25 +3,54 @@ channels:
   - conda-forge
   - nodefaults
 dependencies:
-  - python>=3.10
+  - python>=3.10,<3.13
+  - numpy<2.4
   - jupyterlab>=4.4.0
   - jupytext
   - jupyterlab-git
+  - myst-nb
   - pip
-  - adjusttext
-  - bokeh
-  - geoviews-core
-  - holoviews
-  - datashader
-  - dask
+  # Geospatial & Core Data Stack
   - geopandas>=1.0.0
-  - hvplot
-  - numpy
-  - mapclassify
-  - python-dotenv
+  - pyogrio
+  - shapely
   - rasterio
   - rioxarray
-  - seaborn
-  - shapely
-  - myst-nb
+  - cartopy
+  - contextily
+  - pyproj
+  - python-duckdb
+  - pyarrow
   - owslib
+  - lxml
+  # Visualization & Spatial Statistics
+  - matplotlib
+  - seaborn
+  - adjusttext
+  - bokeh
+  - holoviews
+  - geoviews-core
+  - hvplot
+  - datashader
+  - dask
+  - mapclassify
+  - libpysal
+  - esda
+  - splot
+  - scikit-learn
+  # Utils & Widgets
+  - ipyleaflet
+  - ipywidgets
+  - jsonschema
+  - python-dotenv
+  - requests
+  - tqdm
+  - pip:
+      - h3
+      - lonboard
+      - pygal
+      - pygeohash
+      - wbgapi
+      - "leafmap[maplibre]"
+      - plotnine
+      - "ipyvuetify<3"

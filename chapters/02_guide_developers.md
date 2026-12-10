@@ -11,7 +11,7 @@ Welcome! If you are contributing Python/R code, spatial analyses, or interactive
 You can run our notebooks entirely in your browser without installing anything locally. Click the 🚀 icon in the top menu bar of any notebook page and choose your preferred environment:
 
 ```{figure} ../resources/launch.webp
-:name: Launch Buttons
+:name: dev-launch-buttons
 
 Go the [Start Page](https://hack.conference.ioer.info/) and select your Launch Option in the top browser bar.
 ```

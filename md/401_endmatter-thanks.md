@@ -1,18 +1,18 @@
 ---
 jupyter:
   jupytext:
+    cell_metadata_filter: -all,tags
     text_representation:
       extension: .md
       format_name: markdown
       format_version: '1.3'
-      jupytext_version: 1.19.5
+      jupytext_version: 1.19.7
   kernelspec:
     display_name: Python 3 (ipykernel)
     language: python
     name: python3
 ---
 
-<!-- #region editable=true slideshow={"slide_type": ""} -->
 # Thank You!
 
 This collaborative environment and the **Conference Hack** format were made possible by the support of the **4th IOER Conference "Space & Transformation"** organization team and the **IOER Research Data Centre (IOER FDZ)**.
@@ -33,7 +33,7 @@ Most importantly, we thank **you**, the participants of the HaCLAthon. Your code
 
 We hope that this Jupyter Book is not a static output, but remains a resource for the community, evolving even after the conference concludes.
 
-Please [let us know](mailto:fdz@ioer.de) what you think of this initiative. If you are inspired to contribute further, please check the [Contributing section](../CONTRIBUTING).
+Please [let us know](mailto:fdz@ioer.de) what you think of this initiative. If you are inspired to contribute further, please check the [Contributing section](../DEVELOPERS).
 
 ## Contact
 
@@ -43,7 +43,7 @@ Weberplatz 1, 01217 Dresden, Germany
 
 URL: [https://ioer-fdz.de/en](https://ioer-fdz.de/en)  
 E-Mail: fdz@ioer.de
-<!-- #endregion -->
+
 
 ### Contact persons
 

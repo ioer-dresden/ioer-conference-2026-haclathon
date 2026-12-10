@@ -21,8 +21,6 @@ parts:
         title: IOER Monitor API
       - file: notebooks/103_data_retrieval_gbif
         title: Biodiversity Data (GBIF API)
-      - file: notebooks/104_more
-        title: More Jump-Start Datasets
 
 # ---------------------------------------------------------------
 # PART II: CONTRIBUTIONS
@@ -33,7 +31,7 @@ parts:
     title: List of Submitted Abstracts
   - file: notebooks/201_digital_landscape_traces
     title: "201: Digital Landscape Traces"
-  - file: notebooks/202_settlement_delineation_ibtool.ipynb
+  - file: md/202_settlement_delineation_ibtool
     title: "202: Settlement Delineation with IBTool"
   - file: md/203_footprints_to_building_stock_insights
     title: "203: From Footprints to Building Stock Insights"

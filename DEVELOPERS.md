@@ -172,7 +172,7 @@ Because all cherry-picked/merged commits are preserved in `main`, this cleanly f
 Depending on your comfort level with Git, choose one of the following paths:
 
 1. **JupyterLab Git Extension:** Use collaborative JupyterLab instances and follow [Section 4: Jupyter Collaborative Editing](#4-jupyter-collaborative-editing).
-2. **Web Browser CMS:** Edit text directly via Decap CMS (see [Guide for Writers](01_guide_writers.md)).
+2. **Web Browser CMS:** Edit text directly via Decap CMS (see [Guide for Writers](chapters/01_guide_writers.md)).
 3. **Local Git Clone:** Clone the repository locally and edit `.ipynb` / `.md` files directly.
 
 ---

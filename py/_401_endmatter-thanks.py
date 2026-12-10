@@ -1,18 +1,19 @@
 # ---
 # jupyter:
 #   jupytext:
+#     cell_metadata_filter: -all,tags
 #     text_representation:
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.5
+#       jupytext_version: 1.19.7
 #   kernelspec:
 #     display_name: Python 3 (ipykernel)
 #     language: python
 #     name: python3
 # ---
 
-# %% [markdown] editable=true slideshow={"slide_type": ""}
+# %% [markdown]
 # # Thank You!
 #
 # This collaborative environment and the **Conference Hack** format were made possible by the support of the **4th IOER Conference "Space & Transformation"** organization team and the **IOER Research Data Centre (IOER FDZ)**.
@@ -33,7 +34,7 @@
 #
 # We hope that this Jupyter Book is not a static output, but remains a resource for the community, evolving even after the conference concludes.
 #
-# Please [let us know](mailto:fdz@ioer.de) what you think of this initiative. If you are inspired to contribute further, please check the [Contributing section](../CONTRIBUTING).
+# Please [let us know](mailto:fdz@ioer.de) what you think of this initiative. If you are inspired to contribute further, please check the [Contributing section](../DEVELOPERS).
 #
 # ## Contact
 #

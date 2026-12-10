@@ -1,11 +1,12 @@
 # ---
 # jupyter:
 #   jupytext:
+#     cell_metadata_filter: -all,tags
 #     text_representation:
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.5
+#       jupytext_version: 1.19.7
 #   kernelspec:
 #     display_name: .venv
 #     language: python
@@ -50,8 +51,8 @@
 
 # %% [markdown]
 # ### The Inspiration and Storyline Sketch
-
-# %% [markdown]
+#
+#
 # ```{dropdown} My personal motivation (inspiration) for the story
 # I was so obsessed with night heron memes on social media, and then found out these birds are actually kind of famous for moving into cities. Quite a few species in the heron family have become proper city birds. They nest in park trees, fish in canals, and hang around people without much fuss. Urban ecologists call them *urban adapters*. They don't just put up with a city, they make a living in it.
 #
@@ -69,7 +70,7 @@
 # Import the libraries needed for this chapter
 #
 
-# %% tags=["hide-input"] jupyter={"source_hidden": true}
+# %% tags=["hide-input"]
 import json
 import math
 import os
@@ -105,7 +106,7 @@ Path("assets").mkdir(exist_ok=True)
 
 # %% [markdown]
 # ### Starting data exploration
-# I started with the big picture: where herons live around the world. Herons are the family *Ardeidae*, so I search GBIF for the taxon key under that name (see the [detailed tutorial](#accessing-biodiversity-data)). Caching the result keeps the notebook from asking the API the same question twice.
+# I started with the big picture: where herons live around the world. Herons are the family *Ardeidae*, so I search GBIF for the taxon key under that name (see the [detailed tutorial](103_data_retrieval_gbif)). Caching the result keeps the notebook from asking the API the same question twice.
 
 # %%
 CACHE_PATH = Path.cwd() / "raw" / "gbif_Taxon_Ardeidaes.json"
