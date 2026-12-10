@@ -7,6 +7,19 @@
 
 
  
+## v0.25.1 (2026-12-10)
+ 
+### Bug fixes
+ 
+
+
+- Minor rephrase ([`196ebf4`](https://gitlab.hrz.tu-chemnitz.de/ioer/fdz/training/hackathon-ioer-conference-2026/-/commit/196ebf483fa4388225d14ab79ce1ca4da81bdf11))
+
+
+
+ 
+ 
+ 
 ## v0.25.0 (2026-12-10)
  
 ### Features
